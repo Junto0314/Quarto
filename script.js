@@ -8,13 +8,15 @@ import {
 
 // ★ここにFirebaseコンソールでコピーした firebaseConfig を貼り付けてください
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  databaseURL: "YOUR_DATABASE_URL",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyCZ31GZzTF0vdYy6LlGRRVsLjn44HsDqBo",
+  authDomain: "quarto-28cef.firebaseapp.com",
+  databaseURL:
+    "https://quarto-28cef-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "quarto-28cef",
+  storageBucket: "quarto-28cef.firebasestorage.app",
+  messagingSenderId: "656952802609",
+  appId: "1:656952802609:web:92b0fa6b56c1293f00c410",
+  measurementId: "G-FXWCTJVWCX",
 };
 
 const app = initializeApp(firebaseConfig);
