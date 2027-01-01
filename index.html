@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クアルト</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>クアルト</h1>
+  <label><input type="checkbox" id="square"> 2×2の四角でも勝ち</label>
+  <button id="undo">1手戻す</button>
+  <button id="reset">最初から</button>
+</header>
+<p id="status" aria-live="polite"></p>
+<main>
+  <div id="board"></div>
+  <aside>
+    <h2>相手に渡すコマ</h2>
+    <div id="hand"></div>
+    <h2>残りのコマ</h2>
+    <div id="pool"></div>
+  </aside>
+</main>
+<details>
+  <summary>遊び方</summary>
+  <ol>
+    <li>残りのコマから1つ選び、相手に渡します。</li>
+    <li>渡された人は、盤の空いたマスに置きます。</li>
+    <li>置いた人が、次に相手が置くコマを選びます。</li>
+  </ol>
+  <p>縦・横・斜めの4つに共通点(色・高さ・形・穴の有無のどれか)ができたら、置いた人の勝ちです。勝敗は自動で判定します。</p>
+</details>
+<script src="script.js"></script>
+</body>
+</html>
