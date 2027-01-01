@@ -6,7 +6,7 @@ import {
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// ★ここにFirebaseコンソールでコピーした firebaseConfig を貼り付け
+// ★ここにFirebaseコンソールでコピーした firebaseConfig を貼り付けてください
 const firebaseConfig = {
   apiKey: "AIzaSyCZ31GZzTF0vdYy6LlGRRVsLjn44HsDqBo",
   authDomain: "quarto-28cef.firebaseapp.com",
@@ -34,23 +34,32 @@ const describe = (p) =>
   TRAITS.map(([b, no, yes]) => (p & b ? yes : no)).join("・");
 const name = (i) => "プレイヤー" + (i + 1);
 
-// URLから部屋IDと自分の役割を決定
+// URLから部屋IDと自分の役割を決定（リロード復帰にも対応）
 const params = new URLSearchParams(location.search);
 let roomId = params.get("room");
-let myPlayer = 1; // 招待URLから来た人はプレイヤー2 (1)
+let myPlayer = 1;
 
 if (!roomId) {
   roomId = Math.random().toString(36).slice(2, 8);
-  myPlayer = 0; // 最初に開いた人はプレイヤー1 (0)
+  myPlayer = 0;
+  sessionStorage.setItem(`quarto-role-${roomId}`, "0");
   history.replaceState(null, "", `?room=${roomId}`);
+} else {
+  const saved = sessionStorage.getItem(`quarto-role-${roomId}`);
+  myPlayer = saved !== null ? Number(saved) : 1;
 }
+
 const roomRef = ref(db, `rooms/${roomId}`);
 $("role-info").textContent = `部屋ID: ${roomId} / あなたは ${name(myPlayer)}`;
-$("copy-url").onclick = () => {
-  navigator.clipboard.writeText(location.href);
+$("copy-url").onclick = async () => {
   const b = $("copy-url");
-  b.textContent = "コピーしました！";
-  setTimeout(() => (b.textContent = "招待URLをコピー"), 2000);
+  try {
+    await navigator.clipboard.writeText(location.href);
+    b.textContent = "コピーしました！";
+    setTimeout(() => (b.textContent = "招待URLをコピー"), 2000);
+  } catch {
+    prompt("このURLをコピーして友達に送ってください", location.href);
+  }
 };
 
 function svg(p) {
@@ -87,13 +96,14 @@ const SQUARES = [0, 1, 2, 4, 5, 6, 8, 9, 10].map((i) => [
   i + 5,
 ]);
 
-// Firebaseがnullを省略するため、空きマスと手札なしは -1 で管理
+// 空きマス・手札なし・直前の手なしは -1 で管理
 const initialState = (sq = false) => ({
   board: Array(16).fill(-1),
   hand: -1,
   player: 0,
   result: null,
   square: sq,
+  lastMove: -1,
   history: [],
 });
 
@@ -123,6 +133,7 @@ function saveToHistory(s) {
     player: s.player,
     result: s.result || null,
     square: !!s.square,
+    lastMove: s.lastMove !== undefined ? s.lastMove : -1,
   };
   return [...(s.history || []), copy];
 }
@@ -144,6 +155,7 @@ function place(i) {
   next.history = saveToHistory(state);
   next.board[i] = next.hand;
   next.hand = -1;
+  next.lastMove = i; // 最後に置かれたマスの番号を記録
   const win = findWin(next.board, next.square);
   if (win) next.result = win;
   else if (!next.board.includes(-1)) next.result = { cells: [] };
@@ -161,7 +173,15 @@ function button(cls, p, label, enabled, onClick) {
 }
 
 function render() {
-  const { board, hand, player, result, square, history = [] } = state;
+  const {
+    board,
+    hand,
+    player,
+    result,
+    square,
+    lastMove = -1,
+    history = [],
+  } = state;
   const placing = hand !== -1;
   const myTurn = player === myPlayer;
   $("square").checked = !!square;
@@ -170,8 +190,9 @@ function render() {
     ...board.map((p, i) => {
       const open = myTurn && placing && p === -1 && !result;
       const win = result && result.cells && result.cells.includes(i);
+      const last = i === lastMove && !win;
       return button(
-        `cell ${open ? "open" : ""} ${win ? "win" : ""}`,
+        `cell ${open ? "open" : ""} ${win ? "win" : ""} ${last ? "last" : ""}`,
         p,
         p === -1
           ? `${Math.floor(i / 4) + 1}行${(i % 4) + 1}列 空き`
@@ -249,6 +270,7 @@ onValue(roomRef, (snapshot) => {
       player: data.player || 0,
       result: data.result || null,
       square: !!data.square,
+      lastMove: data.lastMove !== undefined ? data.lastMove : -1,
       history: data.history || [],
     };
     render();

@@ -1,3 +1,4 @@
+/* ===== 1. 共通・PC用の基本デザイン ===== */
 * {
   box-sizing: border-box;
 }
@@ -27,6 +28,8 @@ button {
   cursor: pointer;
   border: 0;
   border-radius: 8px;
+  touch-action: manipulation; /* スマホ連打時の誤ズーム防止 */
+  -webkit-tap-highlight-color: transparent; /* タップ時の青い枠を消す */
 }
 header button {
   padding: 8px 14px;
@@ -39,6 +42,21 @@ header button:disabled {
 }
 button:focus-visible {
   outline: 3px solid #fff;
+}
+#online-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  font-size: 0.95rem;
+}
+#online-bar button {
+  padding: 6px 12px;
+  background: #f2c94c;
+  color: #222;
+  font-weight: bold;
 }
 #status {
   font-size: 1.3rem;
@@ -82,6 +100,9 @@ main {
 .cell.win {
   background: #f2c94c;
 }
+.cell.last {
+  box-shadow: inset 0 0 0 4px #fff;
+}
 aside {
   flex: 1 1 300px;
 }
@@ -114,18 +135,58 @@ svg {
   display: block;
   pointer-events: none;
 }
-#online-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-  margin: 10px 0;
-  font-size: 0.95rem;
-}
-#online-bar button {
-  padding: 6px 12px;
-  background: #f2c94c;
-  color: #222;
-  font-weight: bold;
+
+/* ===== 2. スマホ用（画面幅600px以下）のデザイン ===== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  header {
+    gap: 8px;
+  }
+  h1 {
+    font-size: 1.3rem;
+  }
+  h2 {
+    font-size: 0.9rem;
+    margin: 8px 0 4px;
+  }
+  header button {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  #online-bar {
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 0.85rem;
+  }
+  #status {
+    font-size: 1rem;
+    padding: 10px;
+    margin: 8px 0;
+  }
+  main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  #board {
+    flex: none;
+    gap: 6px;
+    padding: 8px;
+  }
+  aside {
+    flex: none;
+  }
+  #hand {
+    width: 72px;
+    height: 72px;
+  }
+  #pool {
+    grid-template-columns: repeat(8, 1fr); /* 8個×2段にして縦の長さを節約 */
+    gap: 4px;
+  }
+  .cell.last {
+    box-shadow: inset 0 0 0 3px #fff;
+  }
 }
