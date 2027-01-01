@@ -62,16 +62,6 @@ $("copy-url").onclick = async () => {
   }
 };
 
-// QRコードの表示切り替え
-$("toggle-qr").onclick = () => {
-  const box = $("qr-box");
-  box.hidden = !box.hidden;
-  if (!box.hidden) {
-    $("qr-img").src =
-      `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(location.href)}`;
-  }
-};
-
 function svg(p) {
   const [top, left, right] =
     p & 1
@@ -107,10 +97,10 @@ const SQUARES = [0, 1, 2, 4, 5, 6, 8, 9, 10].map((i) => [
 ]);
 
 // 空きマス・手札なし・直前の手なしは -1 で管理
-const initialState = (sq = false, firstPlayer = 0) => ({
+const initialState = (sq = false) => ({
   board: Array(16).fill(-1),
   hand: -1,
-  player: firstPlayer,
+  player: 0,
   result: null,
   square: sq,
   lastMove: -1,
@@ -149,10 +139,7 @@ function saveToHistory(s) {
 }
 
 function reset() {
-  const currentFirst = state.history?.length
-    ? state.history[0].player
-    : state.player;
-  pushState(initialState($("square").checked, currentFirst));
+  pushState(initialState($("square").checked));
 }
 
 function give(p) {
@@ -254,12 +241,6 @@ $("undo").onclick = () => {
 $("reset").onclick = () => {
   if (!(state.history || []).length || state.result) return reset();
   ask();
-};
-// 先攻を交代して最初からやり直す
-$("swap-first").onclick = () => {
-  const nextFirst =
-    1 - (state.history?.length ? state.history[0].player : state.player);
-  pushState(initialState($("square").checked, nextFirst));
 };
 $("square").onchange = reset;
 
