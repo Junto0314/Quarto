@@ -8,15 +8,13 @@ import {
 
 // ★ここにFirebaseコンソールでコピーした firebaseConfig を貼り付けてください
 const firebaseConfig = {
-  apiKey: "AIzaSyCZ31GZzTF0vdYy6LlGRRVsLjn44HsDqBo",
-  authDomain: "quarto-28cef.firebaseapp.com",
-  databaseURL:
-    "https://quarto-28cef-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "quarto-28cef",
-  storageBucket: "quarto-28cef.firebasestorage.app",
-  messagingSenderId: "656952802609",
-  appId: "1:656952802609:web:92b0fa6b56c1293f00c410",
-  measurementId: "G-FXWCTJVWCX",
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  databaseURL: "YOUR_DATABASE_URL",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID",
 };
 
 const app = initializeApp(firebaseConfig);
@@ -155,7 +153,7 @@ function place(i) {
   next.history = saveToHistory(state);
   next.board[i] = next.hand;
   next.hand = -1;
-  next.lastMove = i; // 最後に置かれたマスの番号を記録
+  next.lastMove = i;
   const win = findWin(next.board, next.square);
   if (win) next.result = win;
   else if (!next.board.includes(-1)) next.result = { cells: [] };
