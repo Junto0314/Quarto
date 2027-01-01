@@ -149,7 +149,7 @@ svg {
   }
   h2 {
     font-size: 0.9rem;
-    margin: 8px 0 4px;
+    margin: 12px 0 4px;
   }
   header button {
     padding: 6px 10px;
@@ -166,24 +166,23 @@ svg {
     margin: 8px 0;
   }
   main {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    display: block; /* Flexboxをやめて確実に縦に並べる */
   }
   #board {
-    flex: none;
+    width: 100%;
     gap: 6px;
     padding: 8px;
+    margin-bottom: 14px; /* 下の「相手に渡すコマ」との隙間をしっかり確保 */
   }
   aside {
-    flex: none;
+    width: 100%;
   }
   #hand {
     width: 72px;
     height: 72px;
   }
   #pool {
-    grid-template-columns: repeat(8, 1fr); /* 8個×2段にして縦の長さを節約 */
+    grid-template-columns: repeat(8, 1fr);
     gap: 4px;
   }
   .cell.last {
